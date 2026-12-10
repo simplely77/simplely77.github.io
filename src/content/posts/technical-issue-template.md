@@ -1,14 +1,13 @@
 ---
-title: "技术问题记录模板（草稿）"
+title: 技术问题记录模板（草稿）
 slug: technical-issue-template
 published: 2026-10-30
-description: "从问题现象到验证结果，记录一次完整的排查过程。"
-image: ""
-tags: []
-category: ""
 draft: true
+description: 从问题现象到验证结果，记录一次完整的排查过程。
+category: test
+tags:
+  - test
 ---
-
 ## 问题现象
 
 记录报错、发生时间、影响范围和复现步骤。
