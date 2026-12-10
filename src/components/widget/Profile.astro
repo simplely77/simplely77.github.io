@@ -5,6 +5,8 @@ import { url } from "../../utils/url-utils";
 import ImageWrapper from "../misc/ImageWrapper.astro";
 
 const config = profileConfig;
+const singleLink = config.links.length === 1;
+const buttonClass = `btn-regular rounded-lg h-10 active:scale-90 ${singleLink ? "gap-2 px-3 font-bold" : "w-10"}`;
 ---
 <div class="card-base p-3">
     <a aria-label="Go to About Page" href={url('/about/')}
@@ -23,16 +25,55 @@ const config = profileConfig;
         <div class="h-1 w-5 bg-[var(--primary)] mx-auto rounded-full mb-2 transition"></div>
         <div class="text-center text-neutral-400 mb-2.5 transition">{config.bio}</div>
         <div class="flex flex-wrap gap-2 justify-center mb-1">
-            {config.links.length > 1 && config.links.map(item =>
-                    <a rel="me" aria-label={item.name} href={item.url} target="_blank" class="btn-regular rounded-lg h-10 w-10 active:scale-90">
-                        <Icon name={item.icon} class="text-[1.5rem]"></Icon>
+            {config.links.map((item, index) => {
+                const panelId = `profile-contact-${index}`;
+                return "url" in item ? (
+                    <a rel="me" aria-label={item.name} title={item.name} href={item.url}
+                       target={item.url.startsWith("mailto:") ? undefined : "_blank"} class={buttonClass}>
+                        <Icon name={item.icon} class="text-[1.5rem]" />
+                        {singleLink && item.name}
                     </a>
-            )}
-            {config.links.length == 1 && <a rel="me" aria-label={config.links[0].name} href={config.links[0].url} target="_blank"
-                                            class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
-                <Icon name={config.links[0].icon} class="text-[1.5rem]"></Icon>
-                {config.links[0].name}
-            </a>}
+                ) : (
+                    <>
+                        <button type="button" popovertarget={panelId} aria-label={item.name} title={item.name} class={buttonClass}>
+                            <Icon name={item.icon} class="text-[1.5rem]" />
+                            {singleLink && item.name}
+                        </button>
+                        <div id={panelId} popover="auto" role="dialog" aria-labelledby={`${panelId}-title`}
+                             class="card-base fixed inset-0 m-auto w-64 max-w-full p-5 shadow-lg text-90 backdrop:bg-black/30">
+                            <div class="flex items-center justify-between mb-3">
+                                <strong id={`${panelId}-title`}>{item.name}</strong>
+                                <button type="button" popovertarget={panelId} popovertargetaction="hide" aria-label="关闭"
+                                        class="btn-regular rounded-lg w-8 h-8">
+                                    <Icon name="fa6-solid:xmark" />
+                                </button>
+                            </div>
+                            <p class="select-all mb-4">{item.value}</p>
+                            <div class="flex gap-2">
+                                <button type="button" data-copy-contact={item.value} aria-live="polite"
+                                        class="btn-regular rounded-lg h-9 px-3">复制</button>
+                                {item.kind === "phone" && <a href={`tel:${item.value}`} class="btn-regular rounded-lg h-9 px-3">拨号</a>}
+                            </div>
+                        </div>
+                    </>
+                );
+            })}
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener("click", async (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest<HTMLButtonElement>("button[data-copy-contact]");
+        const value = button?.dataset.copyContact;
+        if (!button || !value) return;
+        try {
+            await navigator.clipboard.writeText(value);
+            button.textContent = "已复制";
+        } catch {
+            button.textContent = "请手动复制";
+        }
+        window.setTimeout(() => { button.textContent = "复制"; }, 2000);
+    });
+</script>

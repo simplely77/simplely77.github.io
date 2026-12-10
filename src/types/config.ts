@@ -64,11 +64,10 @@ export type ProfileConfig = {
 	avatar?: string;
 	name: string;
 	bio?: string;
-	links: {
+	links: Array<{
 		name: string;
-		url: string;
 		icon: string;
-	}[];
+	} & ({ url: string } | { kind: "phone" | "wechat"; value: string })>;
 };
 
 export type LicenseConfig = {

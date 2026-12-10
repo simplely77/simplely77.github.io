@@ -26,9 +26,9 @@ export const siteConfig: SiteConfig = {
 		fixed: false, // Hide the theme color picker for visitors
 	},
 	banner: {
-		enable: false,
-		src: "", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
+		enable: true,
+		src: "/uploads/blue-sky.jpg", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+		position: "bottom", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
 		credit: {
 			enable: false, // Display the credit text of the banner image
 			text: "", // Credit text to be displayed
@@ -71,6 +71,23 @@ export const profileConfig: ProfileConfig = {
 			name: "GitHub",
 			icon: "fa6-brands:github",
 			url: "https://github.com/simplely77",
+		},
+		{
+			name: "手机",
+			icon: "fa6-solid:phone",
+			kind: "phone",
+			value: "19164005272",
+		},
+		{
+			name: "邮箱",
+			icon: "fa6-regular:envelope",
+			url: "mailto:3490009712@qq.com",
+		},
+		{
+			name: "微信",
+			icon: "fa6-brands:weixin",
+			kind: "wechat",
+			value: "Eliauk-ly77",
 		},
 	],
 };
