@@ -52,7 +52,7 @@ try {
     assert.ok(!text.includes("CMS-DRAFT-MUST-STAY-HIDDEN"), path);
     assert.ok(!text.includes("cms-integration-draft"), path);
   }
-  assert.ok(readFileSync(output("rss.xml"), "utf8").includes("https://simplely77.github.io/"));
+  assert.ok(readFileSync(output("rss.xml"), "utf8").includes("https://blog.simplely.top/"));
   execFileSync("pagefind", ["--site", buildDir], { stdio: "inherit" });
   const index = JSON.parse(readFileSync(output("pagefind/pagefind-entry.json"), "utf8"));
   assert.equal(index.languages["zh-cn"].page_count, 3);
